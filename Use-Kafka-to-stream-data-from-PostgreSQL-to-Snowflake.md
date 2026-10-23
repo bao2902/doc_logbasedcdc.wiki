@@ -126,18 +126,18 @@ Step 3: A PostgreSQL meta-command that lists all existing tables in the current 
 > \dt
 
 Step 4: Creates a new table named users with three columns: user_id (integer primary key), first_name, and last_name (text up to 200 characters).
-
+```sql
 > CREATE TABLE users(user_id INTEGER, first_name VARCHAR(200), last_name VARCHAR(200), PRIMARY KEY (user_id));
-
+```
 Step 5: Adds individual record rows into the users table (inserting user ID 1 for 'bao nguyen' and user ID 2 for 'john brown').
-
+```sql
 > INSERT INTO users VALUES(1, 'bao', 'nguyen');
 > INSERT INTO users VALUES(2, 'john', 'brown');
-
+```
 ## Launch Kafka Connect
 
 This command launches Kafka Connect in standalone mode inside a running Docker container to stream data continuously from PostgreSQL to Snowflake.
-
+```bash
 > sudo docker exec -it connect connect-standalone \
 >   /etc/kafka-connect/connect-standalone.properties \
 >   /etc/kafka-connect/connect-postgres-source.properties \
@@ -148,7 +148,7 @@ This command launches Kafka Connect in standalone mode inside a running Docker c
 * /etc/kafka-connect/connect-standalone.properties — Specifies the core Kafka Connect configuration (Kafka broker address, key/value converters).
 * /etc/kafka-connect/connect-postgres-source.properties — Configures the Source Connector (Debezium) to capture data changes from PostgreSQL.
 * /etc/kafka-connect/connect-snowflake-sink.properties — Configures the Sink Connector to take those changes from Kafka and write them into Snowflake.
-
+```
 ## Check Snowflake
 
 <img alt="image" src="https://github.com/user-attachments/assets/36c85aa4-34b8-4861-a7f2-1831a845e18b" />
